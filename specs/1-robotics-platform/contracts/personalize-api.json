@@ -1,0 +1,53 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Personalize API",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/personalize": {
+      "post": {
+        "summary": "Personalize textbook content based on user background",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "content": {
+                    "type": "string",
+                    "description": "Original textbook content to personalize"
+                  },
+                  "user_background": {
+                    "type": "string",
+                    "description": "User's software and hardware background"
+                  }
+                },
+                "required": ["content", "user_background"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful personalization of content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "personalized_content": {
+                      "type": "string",
+                      "description": "Rewritten content based on user's background"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

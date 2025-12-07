@@ -1,0 +1,54 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Translate API",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/translate": {
+      "post": {
+        "summary": "Translate textbook content to Urdu",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "content": {
+                    "type": "string",
+                    "description": "Original textbook content to translate"
+                  },
+                  "target_lang": {
+                    "type": "string",
+                    "enum": ["urdu"],
+                    "description": "Target language for translation"
+                  }
+                },
+                "required": ["content", "target_lang"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful translation of content",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "translated_content": {
+                      "type": "string",
+                      "description": "Translated content in the target language"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
